@@ -1,10 +1,18 @@
 import { motion } from 'framer-motion'
 import { profile } from '../content'
+import { useScrollProgressRef } from '../hooks/useScrollProgressRef'
+import SentinelFigure from './SentinelFigure'
 
 export default function Hero() {
+  const scrollProgress = useScrollProgressRef()
+
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12">
-      <div className="mx-auto max-w-7xl w-full">
+    <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 overflow-hidden">
+      <div className="absolute inset-0 opacity-70 pointer-events-none">
+        <SentinelFigure scrollProgress={scrollProgress} />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl w-full">
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -20,7 +28,9 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.95] max-w-5xl"
         >
-          {profile.headline}
+          <span className="glitch-text" data-text={profile.headline}>
+            {profile.headline}
+          </span>
         </motion.h1>
 
         <motion.p
@@ -44,7 +54,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="mx-auto max-w-7xl w-full mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono text-xs text-muted border-t border-border pt-6">
+      <div className="relative z-10 mx-auto max-w-7xl w-full mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono text-xs text-muted border-t border-border pt-6">
         <div>
           <p className="text-muted/60 uppercase tracking-widest text-[10px] mb-1">HQ</p>
           <p className="text-text">{profile.location.city}</p>

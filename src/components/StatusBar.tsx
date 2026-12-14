@@ -1,31 +1,8 @@
-import { useEffect, useState } from 'react'
 import { sectionIndex } from '../content'
+import { useActiveSection } from '../hooks/useActiveSection'
 
 export default function StatusBar() {
-  const [progress, setProgress] = useState(0)
-  const [activeIdx, setActiveIdx] = useState(0)
-
-  useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement
-      const scrolled = h.scrollTop
-      const max = h.scrollHeight - h.clientHeight
-      setProgress(max > 0 ? Math.min(100, Math.round((scrolled / max) * 100)) : 0)
-
-      const sections = sectionIndex
-        .map((s) => document.querySelector(s.href))
-        .filter(Boolean) as HTMLElement[]
-      let idx = 0
-      sections.forEach((el, i) => {
-        if (el.getBoundingClientRect().top <= window.innerHeight * 0.4) idx = i
-      })
-      setActiveIdx(idx)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+  const { activeIdx, progress } = useActiveSection()
   const current = sectionIndex[activeIdx]
   const next = sectionIndex[activeIdx + 1] ?? sectionIndex[0]
 

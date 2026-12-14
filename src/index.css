@@ -66,3 +66,60 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* Glitch headline: RGB-split clones + periodic scanline jump */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  clip-path: inset(0 0 0 0);
+}
+
+.glitch-text::before {
+  color: #ff3b5c;
+  animation: glitch-a 6s infinite steps(1);
+  mix-blend-mode: screen;
+}
+
+.glitch-text::after {
+  color: #39d5ff;
+  animation: glitch-b 6s infinite steps(1);
+  mix-blend-mode: screen;
+}
+
+@keyframes glitch-a {
+  0%, 92%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+  93% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 1px); }
+  95% { clip-path: inset(60% 0 5% 0); transform: translate(2px, -1px); }
+  97% { clip-path: inset(30% 0 40% 0); transform: translate(-1px, 0); }
+}
+
+@keyframes glitch-b {
+  0%, 94%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+  95% { clip-path: inset(20% 0 50% 0); transform: translate(2px, 0); }
+  96.5% { clip-path: inset(70% 0 2% 0); transform: translate(-2px, 1px); }
+  98% { clip-path: inset(40% 0 30% 0); transform: translate(1px, -1px); }
+}
+
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}

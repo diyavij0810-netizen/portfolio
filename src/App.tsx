@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import HUDFrame from './components/HUDFrame'
+import IntroLoader from './components/IntroLoader'
 import Location from './components/Location'
 import Manifesto from './components/Manifesto'
 import Recognition from './components/Recognition'
@@ -16,7 +17,8 @@ import Work from './components/Work'
 
 function App() {
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="min-h-screen bg-bg text-text scanlines">
+      <IntroLoader />
       <HUDFrame />
       <StatusBar />
       <Header />
