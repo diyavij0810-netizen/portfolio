@@ -25,17 +25,25 @@ The videos are for the intro, the background loops, and a fallback scroll mode.
 
 ### Character block (paste verbatim into every prompt)
 
-> DV-01: a sleek, athletic humanoid android, slightly feminine proportions,
-> 1.75 m tall, standing upright. Matte-black armour plating over a dark gunmetal
-> under-suit, panelled like elite sportswear (segmented shoulder caps, ribbed
-> torso panels, compression-style forearms and shins). The head is a smooth
-> rounded helmet with **one narrow wraparound visor band** at eye level. Inside
+> DV-01: a sleek, athletic **female** humanoid robot, clearly feminine
+> silhouette — defined waist, gently curved hips and chest plating, slender
+> neck, long legs, graceful athletic posture like a sprinter or footballer —
+> 1.68 m tall, standing upright. Elegant and strong, not sexualised. Matte-black
+> armour plating over a dark gunmetal under-suit, panelled like elite women's
+> sportswear (segmented shoulder caps, ribbed torso panels, compression-style
+> forearms and shins). The head is a smooth, slightly oval helmet with a
+> sculpted shape suggesting a sleek high ponytail of layered black plates at the
+> back, and **one narrow wraparound visor band** at eye level. Inside
 > the visor is a dot-matrix LED display that shows two rectangular pixel eyes in
 > acid-lime (#B4FF39). Thin acid-lime light piping runs along the collar,
 > the spine and the outer seams of the arms and legs. A small embossed "DV"
 > monogram sits on the left chest, and the number "27" is printed in small matte
 > grey on the right shoulder cap. Subtle wear, no logos, no text other than "DV"
 > and "27". Hard-surface, high-end product-render look.
+
+If a result drifts bulky or masculine, add to the end of the prompt:
+*"Avoid: broad bulky shoulders, male body shape, heavy armour, human face,
+hair strands, revealing design."*
 
 ---
 
@@ -107,7 +115,7 @@ Use **Frames to Video** with the matching still as the first frame. Ask for a
 **locked-off camera** unless the prompt says the camera moves.
 
 1. **Boot-up (intro loader → hero):**
-   > [Character block] The android stands in darkness, powered down, visor
+   > [Character block] The female robot stands in darkness, powered down, visor
    > dark. The lime piping lights up from the feet upward along the seams, then
    > the visor flickers on and the two pixel eyes appear and blink once. Locked
    > camera, front view, full body, pure black background, subtle volumetric haze.
@@ -122,14 +130,14 @@ Use **Frames to Video** with the matching still as the first frame. Ask for a
    > pixel eyes slide in the direction of the look. Locked camera, pure black
    > background.
 4. **Wave (contact section):**
-   > [Character block] Full body, three-quarter view. The android raises its
+   > [Character block] Full body, three-quarter view. She raises her
    > right hand and waves twice, friendly, then lowers the arm; the visor eyes
    > squint into a smile while waving. Locked camera, pure black background.
 5. **Nod (about section):**
-   > [Character block] Upper body, three-quarter view. The android nods twice,
+   > [Character block] Upper body, three-quarter view. She nods twice,
    > confident and calm. Locked camera, pure black background.
 6. **360° turntable (3D reconstruction + scroll fallback):**
-   > [Character block] The android stands perfectly still in an A-pose on an
+   > [Character block] The female robot stands perfectly still in an A-pose on an
    > invisible turntable that rotates a full 360 degrees at constant speed.
    > Camera completely locked at chest height, orthographic feel, even shadowless
    > lighting, pure black background, no motion blur.
