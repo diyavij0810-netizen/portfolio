@@ -42,9 +42,11 @@ function bakePose(src: THREE.Object3D, clips: THREE.AnimationClip[], clipName: C
   if (clip) mixer.clipAction(clip).play()
   mixer.setTime(time)
   clone.updateMatrixWorld(true)
+  // crowds use the light LOD copy when the model ships one
   let sm: THREE.SkinnedMesh | null = null
   clone.traverse((o) => {
-    if ((o as THREE.SkinnedMesh).isSkinnedMesh) sm = o as THREE.SkinnedMesh
+    const k = o as THREE.SkinnedMesh
+    if (k.isSkinnedMesh && (!sm || /lod/i.test(k.name))) sm = k
   })
   const mesh = sm as unknown as THREE.SkinnedMesh
   const geo = mesh.geometry.clone()
@@ -79,19 +81,22 @@ export async function loadRobots(world: World, onProgress?: (k: number) => void)
     }
   })
   const mat = baseMat as unknown as THREE.MeshStandardMaterial
-  // the bake carries studio highlights; pull it down to black armour
-  mat.color = new THREE.Color('#6d6f76')
-  mat.metalness = 0.6
-  mat.roughness = 0.34
-  mat.emissiveIntensity = 2.4
-  mat.envMapIntensity = 0.8
+  // albedo is already charcoal armour + lime trims; tune the finish
+  mat.color = new THREE.Color('#ffffff')
+  mat.metalness = 0.62
+  mat.roughness = 0.28
+  mat.emissiveIntensity = 0.8
+  mat.envMapIntensity = 1.0
 
   // ---- hero ----
   const heroObj = SkeletonUtils.clone(gltf.scene)
   const heroMat = mat.clone()
   heroObj.traverse((o) => {
     const m = o as THREE.Mesh
-    if (m.isMesh) m.material = heroMat
+    if (m.isMesh) {
+      m.material = heroMat
+      if (/lod/i.test(m.name)) m.visible = false
+    }
   })
   const mixer = new THREE.AnimationMixer(heroObj)
   const actions = Object.fromEntries(clips.map((c) => [c.name, mixer.clipAction(c)])) as Record<string, THREE.AnimationAction>
@@ -110,7 +115,8 @@ export async function loadRobots(world: World, onProgress?: (k: number) => void)
       mixer.update(dt)
     },
     glow(k) {
-      heroMat.emissiveIntensity = k
+      // director glow values were tuned for the old, sparser trims
+      heroMat.emissiveIntensity = k * 0.17
     },
   }
   hero.play('Idle')
@@ -120,7 +126,7 @@ export async function loadRobots(world: World, onProgress?: (k: number) => void)
   const stand = bakePose(gltf.scene, clips, 'Idle', 0)
   const hang = bakePose(gltf.scene, clips, 'Hang', 0)
   const crowdMat = mat.clone()
-  crowdMat.emissiveIntensity = 1.6
+  crowdMat.emissiveIntensity = 0.45
 
   const standing = new THREE.InstancedMesh(stand.geo, crowdMat, N_ALCOVE)
   const m4 = new THREE.Matrix4()
