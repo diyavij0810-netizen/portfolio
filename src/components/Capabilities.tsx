@@ -2,7 +2,7 @@ import { capabilities } from '../content'
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="px-6 py-24 border-b border-border">
+    <section id="capabilities" className="relative bg-bg px-6 py-24 border-b border-border">
       <div className="mx-auto max-w-7xl">
         <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-12">Capabilities</h2>
 

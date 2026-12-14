@@ -1,3 +1,5 @@
+import Lenis from 'lenis'
+import { lazy, Suspense, useEffect } from 'react'
 import About from './components/About'
 import Capabilities from './components/Capabilities'
 import Footer from './components/Footer'
@@ -15,15 +17,40 @@ import TechMarquee from './components/TechMarquee'
 import Ticker from './components/Ticker'
 import Work from './components/Work'
 
+// Three.js + the GLB load in their own chunk so the page paints first.
+const CharacterScene = lazy(() => import('./scene/CharacterScene'))
+
+function useSmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ lerp: 0.09, anchors: true, wheelMultiplier: 0.9 })
+    let id = 0
+    const raf = (t: number) => {
+      lenis.raf(t)
+      id = requestAnimationFrame(raf)
+    }
+    id = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(id)
+      lenis.destroy()
+    }
+  }, [])
+}
+
 function App() {
+  useSmoothScroll()
+
   return (
     <div className="min-h-screen bg-bg text-text scanlines">
       <IntroLoader />
+      <Suspense fallback={null}>
+        <CharacterScene />
+      </Suspense>
       <HUDFrame />
       <StatusBar />
       <Header />
       <SectionHUD />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Ticker />
         <Manifesto />
@@ -35,7 +62,9 @@ function App() {
         <Recognition />
         <Location />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   )
 }

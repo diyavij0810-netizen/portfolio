@@ -2,7 +2,7 @@ import { services } from '../content'
 
 export default function Services() {
   return (
-    <section id="experience" className="px-6 py-24 border-b border-border">
+    <section id="experience" className="relative bg-bg px-6 py-24 border-b border-border">
       <div className="mx-auto max-w-7xl border border-border rounded-2xl p-6 md:p-10 relative">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-muted border-b border-border pb-4 mb-10">
           <span>{services.sheetLabel}</span>

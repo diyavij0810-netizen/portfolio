@@ -24,7 +24,7 @@ export default function TechMarquee() {
   )
 
   return (
-    <section id="stack" className="border-b border-border bg-surface">
+    <section id="stack" className="relative border-y border-border bg-surface">
       <Row items={row1} />
       <Row items={row2} reverse />
     </section>

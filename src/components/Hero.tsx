@@ -1,85 +1,70 @@
 import { motion } from 'framer-motion'
-import { lazy, Suspense } from 'react'
 import { profile } from '../content'
-import { useScrollProgressRef } from '../hooks/useScrollProgressRef'
 
-// Three.js is heavy — load the 3D figure in its own chunk so the page paints first.
-const SentinelFigure = lazy(() => import('./SentinelFigure'))
-
+// The 3D character lives in the pinned <CharacterScene/> behind the page;
+// the hero only frames it with giant split display type, top and bottom.
 export default function Hero() {
-  const scrollProgress = useScrollProgressRef()
-
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 overflow-hidden">
-      <div className="absolute inset-0 opacity-70 pointer-events-none">
-        <Suspense fallback={null}>
-          <SentinelFigure scrollProgress={scrollProgress} />
-        </Suspense>
+    <section id="home" className="relative h-[100svh] min-h-[640px] overflow-hidden">
+      {/* eyebrow */}
+      <div className="absolute top-20 inset-x-0 flex items-center justify-center gap-4 font-mono text-[11px] uppercase tracking-[0.5em] text-muted">
+        <span className="h-px w-16 bg-border" />
+        {profile.heroEyebrow}
+        <span className="h-px w-16 bg-border" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl w-full">
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-xs uppercase tracking-[0.3em] text-accent mb-6"
+      {/* top word — sits behind the head line */}
+      <motion.h1
+        initial={{ opacity: 0, y: -30, filter: 'blur(8px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+        className="absolute top-[13vh] inset-x-0 text-center px-4"
+      >
+        <span className="sr-only">{profile.name} — </span>
+        <span
+          className="display-scan glitch-text block text-[clamp(3rem,13vw,13rem)]"
+          data-text={profile.heroTop}
         >
-          {profile.role} — Portfolio
-        </motion.p>
+          {profile.heroTop}
+        </span>
+      </motion.h1>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.95] max-w-5xl"
+      {/* bottom word — overlaps the body */}
+      <motion.p
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
+        className="absolute bottom-[12vh] inset-x-0 text-center px-4"
+      >
+        <span
+          className="display-scan glitch-text block text-[clamp(2.4rem,10.5vw,11rem)]"
+          data-text={profile.heroBottom}
         >
-          <span className="glitch-text" data-text={profile.headline}>
-            {profile.headline}
-          </span>
-        </motion.h1>
+          {profile.heroBottom}
+        </span>
+      </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 max-w-xl text-lg text-muted"
-        >
-          {profile.tagline}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-widest text-muted"
-        >
-          <span className="border border-border rounded-full px-3 py-1.5">Scroll to explore</span>
-          <span className="border border-border rounded-full px-3 py-1.5">PGP Sports Management, 2026–28</span>
-          <span className="border border-border rounded-full px-3 py-1.5 text-accent border-accent/40">Open to work</span>
-        </motion.div>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl w-full mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono text-xs text-muted border-t border-border pt-6">
-        <div>
-          <p className="text-muted/60 uppercase tracking-widest text-[10px] mb-1">HQ</p>
-          <p className="text-text">{profile.location.city}</p>
-          <p>{profile.location.lat} / {profile.location.lng}</p>
-        </div>
-        <div>
-          <p className="text-muted/60 uppercase tracking-widest text-[10px] mb-1">Base Camp</p>
-          <p className="text-text">{profile.baseCamp.city}</p>
-          <p>{profile.baseCamp.lat} / {profile.baseCamp.lng}</p>
-        </div>
-        <div>
-          <p className="text-muted/60 uppercase tracking-widest text-[10px] mb-1">Status</p>
-          <p className="text-accent">Available</p>
-        </div>
-        <div>
-          <p className="text-muted/60 uppercase tracking-widest text-[10px] mb-1">Contact</p>
-          <p className="text-text">{profile.email}</p>
-          <p>{profile.phone}</p>
-        </div>
-      </div>
+      {/* corner readouts */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+        className="absolute left-6 md:left-10 bottom-[5vh] max-w-xs font-mono text-[11px] leading-relaxed text-muted hidden sm:block"
+      >
+        <p className="text-accent uppercase tracking-widest mb-1">{profile.name}</p>
+        <p>{profile.role} — PGP Sports Management, Masters’ Union</p>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7 }}
+        className="absolute right-6 md:right-10 bottom-[5vh] text-right font-mono text-[11px] leading-relaxed text-muted hidden sm:block"
+      >
+        <p className="uppercase tracking-widest">HQ // {profile.location.city}</p>
+        <p>{profile.location.lat} / {profile.location.lng}</p>
+        <p className="text-accent uppercase tracking-widest mt-1">● Open to work</p>
+      </motion.div>
     </section>
   )
 }

@@ -2,7 +2,7 @@ import { recognition } from '../content'
 
 export default function Recognition() {
   return (
-    <section className="px-6 py-16 border-b border-border">
+    <section className="relative bg-bg px-6 py-16 border-b border-border">
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-xs uppercase tracking-widest text-accent mb-6">
           Certificates &amp; Recognition

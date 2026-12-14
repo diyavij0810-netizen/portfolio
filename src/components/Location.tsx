@@ -22,7 +22,7 @@ function Card({ place }: { place: typeof profile.location }) {
 
 export default function Location() {
   return (
-    <section className="px-6 py-24 border-b border-border">
+    <section id="where" className="relative bg-bg px-6 py-24 border-b border-border">
       <div className="mx-auto max-w-7xl">
         <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-12">Where</h2>
         <div className="grid md:grid-cols-2 gap-6">

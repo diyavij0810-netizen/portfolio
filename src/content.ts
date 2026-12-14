@@ -6,6 +6,10 @@
 export const profile = {
   name: 'Diya Vij',
   role: 'Business & Operations',
+  // giant split display text around the character in the hero
+  heroTop: 'Business',
+  heroBottom: 'Operations',
+  heroEyebrow: 'Founders’ Office',
   headline: 'I am Diya Vij — I run the operations founders don’t have time to.',
   tagline:
     'Business- and operations-focused, pursuing a PGP in Sports Management at Masters’ Union, with hands-on experience across founder operations, vendor negotiations, client relationships, sponsorships and brand campaigns.',
