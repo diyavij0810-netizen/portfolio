@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion'
+import { lazy, Suspense } from 'react'
 import { profile } from '../content'
 import { useScrollProgressRef } from '../hooks/useScrollProgressRef'
-import SentinelFigure from './SentinelFigure'
+
+// Three.js is heavy — load the 3D figure in its own chunk so the page paints first.
+const SentinelFigure = lazy(() => import('./SentinelFigure'))
 
 export default function Hero() {
   const scrollProgress = useScrollProgressRef()
@@ -9,7 +12,9 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 overflow-hidden">
       <div className="absolute inset-0 opacity-70 pointer-events-none">
-        <SentinelFigure scrollProgress={scrollProgress} />
+        <Suspense fallback={null}>
+          <SentinelFigure scrollProgress={scrollProgress} />
+        </Suspense>
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl w-full">
