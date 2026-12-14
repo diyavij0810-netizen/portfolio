@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { profile } from '../content'
-import { mediaReady } from './Stage'
+import { mediaReady } from './Stage3D'
 import { Brackets } from './ui'
 
 const RINGS = [

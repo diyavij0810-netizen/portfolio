@@ -1,17 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { AboutBeat, DomeBeat } from './story/beats/AboutDome'
-import Capabilities from './story/beats/Capabilities'
-import Experience from './story/beats/Experience'
+import Services, { ServiceSheet } from './story/beats/Services'
+import Team from './story/beats/Team'
 import Hero from './story/beats/Hero'
 import { Collaborations, ManifestoA, ManifestoB } from './story/beats/Manifesto'
-import Works from './story/beats/Works'
 import ContactDrawer from './story/ContactDrawer'
 import Dossier from './story/Dossier'
 import { lockScroll, startEngine } from './story/engine'
 import { BottomNav, Frame, Readouts, TopBar } from './story/Hud'
 import Loader from './story/Loader'
 import { TOTAL_VH } from './story/scenes'
-import Stage from './story/Stage'
+
+// three.js + the DV-01 model load in their own chunk; the loader covers it
+const Stage3D = lazy(() => import('./story/Stage3D'))
 
 function useAudio() {
   const ambient = useRef<HTMLAudioElement | null>(null)
@@ -41,6 +42,7 @@ export default function App() {
   const [entered, setEntered] = useState(false)
   const [dossier, setDossier] = useState(false)
   const [contact, setContact] = useState(false)
+  const [sheet, setSheet] = useState<number | null>(null)
   const audio = useAudio()
 
   useEffect(() => {
@@ -50,8 +52,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    lockScroll(!entered || dossier || contact)
-  }, [entered, dossier, contact])
+    lockScroll(!entered || dossier || contact || sheet !== null)
+  }, [entered, dossier, contact, sheet])
+
+  const closeSheet = useCallback(() => setSheet(null), [])
 
   const enter = () => {
     window.dispatchEvent(new Event('story:enter'))
@@ -61,7 +65,9 @@ export default function App() {
 
   return (
     <div id="top" className="bg-black text-text">
-      <Stage />
+      <Suspense fallback={null}>
+        <Stage3D />
+      </Suspense>
 
       {/* everything on screen is pinned; this spacer is what you scroll through */}
       <div aria-hidden="true" style={{ height: `${TOTAL_VH}vh` }} />
@@ -73,9 +79,8 @@ export default function App() {
         <Collaborations />
         <AboutBeat onOpen={() => setDossier(true)} />
         <DomeBeat />
-        <Works />
-        <Capabilities />
-        <Experience onConnect={() => setContact(true)} />
+        <Services onOpen={(i) => setSheet(i)} />
+        <Team onConnect={() => setContact(true)} />
       </main>
 
       <Frame />
@@ -84,6 +89,7 @@ export default function App() {
       <BottomNav onContact={() => setContact(true)} contactOpen={contact} />
 
       <Dossier open={dossier} onClose={() => setDossier(false)} />
+      <ServiceSheet index={sheet} onClose={closeSheet} />
       <ContactDrawer open={contact} onClose={() => setContact(false)} />
       <Loader onEnter={enter} />
     </div>

@@ -79,7 +79,7 @@ export const cities = [
   },
 ]
 
-export const dome = { label: 'Where', note: 'Our world: where the work happens' }
+export const dome = { label: 'Dome', note: 'Our world: where the work went' }
 
 export const works = {
   ribbon: 'Selected works',

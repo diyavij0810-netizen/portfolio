@@ -148,10 +148,10 @@ export function Readouts() {
 }
 
 const NAV = [
-  { label: 'Home', scene: 'hero', match: ['hero', 'manifestoA', 'manifestoB', 'collab'] },
+  { label: 'Home', scene: 'hero', match: ['hero', 'manifestoA', 'manifestoB', 'reveal', 'collab'] },
   { label: 'About', scene: 'about', match: ['about', 'dome'] },
   { label: 'Work', scene: 'works', match: ['works'] },
-  { label: 'Experience', scene: 'caps', match: ['caps', 'exp'] },
+  { label: 'Experience', scene: 'services', match: ['services', 'team'] },
 ]
 
 export function BottomNav({ onContact, contactOpen }: { onContact: () => void; contactOpen: boolean }) {
