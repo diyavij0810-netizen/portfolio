@@ -1,152 +1,164 @@
 // ---------------------------------------------------------------------------
-// Single source of truth for all copy on the site — edit this file to update
-// the portfolio; every component just reads from here.
+// Every word on the site lives here. Components only read from this file.
 // ---------------------------------------------------------------------------
 
 export const profile = {
   name: 'Diya Vij',
+  wordmark: 'DIYA VIJ',
+  monogram: 'DV',
+  unitId: 'DV-2027',
   role: 'Business & Operations',
-  // giant split display text around the character in the hero
-  heroTop: 'Business',
-  heroBottom: 'Operations',
-  heroEyebrow: 'Founders’ Office',
-  headline: 'I am Diya Vij — I run the operations founders don’t have time to.',
-  tagline:
-    'Business- and operations-focused, pursuing a PGP in Sports Management at Masters’ Union, with hands-on experience across founder operations, vendor negotiations, client relationships, sponsorships and brand campaigns.',
-  location: { city: 'Gurugram', country: 'India', lat: '28.4595° N', lng: '77.0266° E', tz: 'Asia/Kolkata' },
-  baseCamp: { city: 'Bengaluru', country: 'India', lat: '12.9716° N', lng: '77.5946° E', tz: 'Asia/Kolkata' },
   email: 'diya.vij2027@mastersunion.org',
   phone: '+91 9422801506',
-  socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/diya-vij-670306246' },
-  ],
-}
-
-export const nav = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#work' },
-  { label: 'Contact', href: '#contact' },
-]
-
-export const sectionIndex = [
-  { id: '01', label: 'Home', href: '#home' },
-  { id: '02', label: 'About', href: '#about' },
-  { id: '03', label: 'Skills', href: '#stack' },
-  { id: '04', label: 'Experience', href: '#experience' },
-  { id: '05', label: 'Projects', href: '#work' },
-  { id: '06', label: 'Contact', href: '#contact' },
-]
-
-export const manifesto = [
-  'Operations is a craft.',
-  'Make the chaos invisible.',
-  'Relationships over transactions —',
-  'until transactions need relationships.',
-  'Plan. Negotiate. Deliver.',
-]
-
-export const about = {
-  heading: 'A bit about how I work.',
-  manifestoTitle: 'Summary',
-  manifestoBody:
+  linkedin: 'https://linkedin.com/in/diya-vij-670306246',
+  summary:
     'Business- and operations-focused professional pursuing a PGP in Sports Management at Masters’ Union, with experience working directly with founders on day-to-day operations, vendor negotiations and client relationships. Brings entrepreneurial and leadership experience across sponsorships, partnerships and cross-functional execution.',
-  methodsTitle: 'Methods',
-  methods: ['Onboard', 'Coordinate', 'Negotiate', 'Execute', 'Retain'],
-  bodyTitle: 'Education',
-  body:
-    'PGP in Sports Management, Masters’ Union (2026–Present) — B.Com (Honours), SVKM’s NMIMS, CGPA 2.32/4 (2022–2025) — CBSE Class XII, Centre Point School, 85.4% (2020–2022) — CBSE Class X, Bhavan’s B P Vidya Mandir, 86.5% (2019–2020).',
-  collaborationsTitle: 'Worked With',
-  collaborations: ['AURM', 'Batra & Batra, CAs', 'Taaswiq Marketing Club', 'Riwaayat Cultural Committee', 'Meta Fraternity'],
 }
 
-export const stack = [
-  'Client Management', 'Vendor Negotiation', 'Stakeholder Management', 'Financial Reporting',
-  'Digital & Social Media Marketing', 'Brand & Creative Strategy', 'Campaigns', 'Sponsorships',
-  'Events', 'Canva', 'MS Excel', 'PowerPoint',
-]
+export const hero = {
+  eyebrow: 'Founders’ Office',
+  top: 'Business',
+  bottom: 'Operations',
+  ticker: '[ Signal acquired ] // Gurugram — Open to Founders’ Office & operations roles',
+}
 
-export const services = {
-  heading: 'What I Do',
-  sheetLabel: 'Sheet 01 of 01',
-  drawingNo: 'DWG-DIYAVIJ-001',
-  layer: 'Layer: Operations',
-  items: [
-    { n: '01', title: 'Operations & Client Management', body: 'Onboarding clients and running day-to-day operations directly with founders and co-founders, resolving issues in real time.' },
-    { n: '02', title: 'Vendor Negotiation & Cost Optimisation', body: 'Coordinating vendor negotiations for production and services — delivered a ₹4 Lakh reduction in per-machine cost.' },
-    { n: '03', title: 'Sponsorships & Partnerships', body: 'Driving sponsor acquisition through a repeatable cold-outreach framework, and managing relationships post-signing.' },
-    { n: '04', title: 'Brand & Creative Strategy', body: 'Owning brand strategy and creative direction across integrated campaigns and on-ground activations.' },
-    { n: '05', title: 'Events & Campaign Execution', body: 'Planning and executing event logistics, launch campaigns and cross-functional promotional work end-to-end.' },
+// Two-beat manifesto, mirroring the reference's "don't / make" pair.
+export const manifestoA = { lead: 'I don’t', middle: 'chase', punch: 'Chaos.' }
+export const manifestoB = { lead: 'I make', punch: 'Chaos', middle: 'run like', end: 'Clockwork.' }
+
+export const collaborations = {
+  lead: 'Work worth',
+  middle: 'putting my',
+  punch: 'Name on.',
+  orgs: [
+    'AURM', 'Masters’ Union', 'SVKM’s NMIMS', 'Batra & Batra', 'Taaswiq', 'Riwaayat',
+    'Meta Fraternity', 'Vicco', 'Nivia', 'Huddle', 'Perfora', 'One8', 'Nakhra',
   ],
 }
 
-export const capabilities = [
+export const aboutBeat = { lead: 'I', sep: '✦', mid: 'am', punch: 'Diya Vij', cta: 'Tap to open dossier' }
+
+export const dossier = {
+  seal: 'DIYA VIJ — BUSINESS & OPERATIONS — FOUNDERS’ OFFICE — PGP SPORTS MANAGEMENT — ',
+  manifesto: {
+    title: 'Manifesto',
+    big: 'I work where operations, partnerships and brand meet — the part of the business that keeps everything else moving.',
+    small: 'Founder-side execution: onboarding, vendors, sponsors, campaigns, events.',
+  },
+  methods: {
+    title: 'Methods',
+    big: 'Onboard. Coordinate. Negotiate. Execute. Retain.',
+    small: profile.summary,
+  },
+  statement: 'I don’t chase chaos. I make chaos run like clockwork.',
+  education: [
+    { what: 'PGP in Sports Management', where: 'Masters’ Union, Gurugram', when: '2026 — Present' },
+    { what: 'B.Com (Honours)', where: 'SVKM’s NMIMS, Bengaluru · CGPA 2.32/4', when: '2022 — 2025' },
+    { what: 'CBSE Class XII — 85.4%', where: 'Centre Point School, Nagpur', when: '2020 — 2022' },
+    { what: 'CBSE Class X — 86.5%', where: 'Bhavan’s B P Vidya Mandir, Nagpur', when: '2019 — 2020' },
+  ],
+  awards: [
+    { org: 'Masters’ Union × Nivia', what: 'Jersey launch campaign — Runner-up', count: 'x01' },
+    { org: 'Perfora One-Day Challenge', what: 'Top 10 of 80 teams', count: 'x01' },
+    { org: 'One8 One-Day Challenge', what: 'Top 8 of 80 teams', count: 'x01' },
+    { org: 'Bloomberg', what: 'Market Concepts & ESG certified', count: 'x01' },
+    { org: 'Science Olympiad', what: 'Rank 2 of 400+', count: 'x01' },
+    { org: 'Rotary — City badminton', what: 'Girls’ singles winner', count: 'x01' },
+  ],
+  learning: 'Google — Fundamentals of Digital Marketing (in progress)',
+}
+
+export const cities = [
   {
-    title: 'Operations & Client Relations',
-    tagline: 'Keeping the day-to-day running without the founders noticing.',
-    bullets: ['Client onboarding', 'Vendor negotiation', 'Process coordination', 'Real-time issue resolution'],
+    code: 'GGN', name: 'Gurugram', line: 'Headquarters. Classes by day, briefs by night.',
+    lat: '28.5°N', lon: '77.0°E', zone: 'UTC+5:30', tz: 'Asia/Kolkata',
   },
   {
-    title: 'Sponsorships & Partnerships',
-    tagline: 'Turning cold outreach into signed, renewed relationships.',
-    bullets: ['Sponsor acquisition', 'Cold-outreach frameworks', 'Relationship management', 'Renewals & activations'],
-  },
-  {
-    title: 'Brand & Marketing',
-    tagline: 'Content and campaigns that drive real turnout.',
-    bullets: ['Social media strategy', 'Content & campaigns', 'Creative direction', 'Digital marketing'],
-  },
-  {
-    title: 'Events & Execution',
-    tagline: 'From plan to on-ground delivery, cross-functionally.',
-    bullets: ['Event logistics', 'Cross-functional coordination', 'On-ground activation', 'Launch campaigns'],
+    code: 'BLR', name: 'Bengaluru', line: 'Base camp. Where the operations playbook was written.',
+    lat: '13.0°N', lon: '77.6°E', zone: 'UTC+5:30', tz: 'Asia/Kolkata',
   },
 ]
 
-export const recognition = [
-  { org: 'Bloomberg Market Concepts & ESG Certification', count: '2023' },
-  { org: 'Perfora One-Day Challenge — Top 10 of 80', count: '2026' },
-  { org: 'Nivia × Huddle Jersey Campaign — Runner-Up', count: '2026' },
-  { org: 'One8 One-Day Challenge — Top 8 of 80', count: '2026' },
-]
+export const dome = { label: 'Where', note: 'Our world: where the work happens' }
 
-export const projects = [
-  {
-    n: '01',
-    title: 'Role.via',
-    tags: ['Product', 'Interview Prep'],
-    blurb: 'Conceptualised and developed an interview-preparation app enabling users to practice through mock interviews and structured practice.',
-    href: '#',
-  },
-  {
-    n: '02',
-    title: 'Nivia × Huddle Jersey Launch',
-    tags: ['Campaign', 'Runner-Up'],
-    blurb: 'Co-created the official Indian football jersey launch campaign with Huddle, a turf slot-booking app, built around a free Nivia jersey giveaway.',
-    href: '#',
-  },
-  {
-    n: '03',
-    title: 'Perfora — One-Day Challenge',
-    tags: ['Strategy', 'Top 10/80'],
-    blurb: 'Solved a live sales problem presented by Perfora’s co-founder, finishing in the top 10 of 80 teams.',
-    href: '#',
-  },
-  {
-    n: '04',
-    title: 'Dropshipping Venture',
-    tags: ['D2C', '₹3–4L Revenue'],
-    blurb: 'Ran a dropshipping store across cutlery, bags and Indian aesthetic products, driven by Meta ads, in a 60-team competition.',
-    href: '#',
-  },
-  {
-    n: '05',
-    title: 'One8 — One-Day Challenge',
-    tags: ['Strategy', 'Top 8/80'],
-    blurb: 'Selected among the top 8 of 80 teams in the one-day challenge organised by One8, Virat Kohli’s sportswear brand.',
-    href: '#',
-  },
-]
+export const works = {
+  ribbon: 'Selected works',
+  meta: ['05 // 2023—2026', 'WORK // DV'],
+  items: [
+    { title: 'Role.via', type: 'Product // Interview prep app', stat: 'Concept → build', hue: '#b4ff39' },
+    { title: 'Nivia × Huddle', type: 'Campaign // Jersey launch', stat: 'Runner-up', hue: '#ff6b3d' },
+    { title: 'Perfora', type: 'Live challenge // Sales strategy', stat: 'Top 10 / 80', hue: '#7ad7ff' },
+    { title: 'One8', type: 'Live challenge // Brand strategy', stat: 'Top 8 / 80', hue: '#f4f4f5' },
+    { title: 'Dropshipping venture', type: 'D2C // Meta ads', stat: '₹3–4L revenue', hue: '#ffd23d' },
+    { title: 'Brand & pricing research', type: 'Academic research // NMIMS', stat: '2 studies', hue: '#c39bff' },
+    { title: 'Nakhra & startups', type: 'Freelance // Social & creative', stat: '15+ projects', hue: '#ff7ac8' },
+  ],
+}
 
-export const statusTicker = `UNIT ${profile.name.replace(/\s+/g, '_').toUpperCase()}_01 — SIGNAL ACQUIRED — PORTFOLIO ONLINE — STATUS: OPEN TO FOUNDERS' OFFICE & OPERATIONS ROLES —`
+export const capabilities = {
+  dwg: 'DV-2026-CP',
+  groups: [
+    {
+      layer: 'L1 // Core // the operations',
+      title: ['Operations', '& Clients'],
+      line: 'Founder-side execution. Onboarding, day-to-day operations and real-time fixes across teams and vendors.',
+      items: ['Client onboarding & retention', 'Vendor negotiation — ₹4L/machine saved', 'Stakeholder coordination', 'Financial records & invoicing'],
+    },
+    {
+      layer: 'L2 // Network // the partners',
+      title: ['Sponsorships', '& Partners'],
+      line: 'Cold outreach turned into signed partners, then looked after long after the contract.',
+      items: ['15+ corporate sponsorships, incl. Vicco', 'Cold-outreach frameworks', 'Post-signing relationship management', 'Partnership activations'],
+    },
+    {
+      layer: 'L3 // Signal // the brand',
+      title: ['Brand', '& Marketing'],
+      line: 'Creative direction and content that moves people from scrolling to showing up.',
+      items: ['10+ integrated campaigns', 'Social media management', 'Brand & creative strategy', 'Canva · Excel · PowerPoint'],
+    },
+    {
+      layer: 'L4 // Ground // the events',
+      title: ['Events', '& Execution'],
+      line: 'Plans that survive contact with the real world: logistics, activations and launch days.',
+      items: ['30+ activations', '1,000+ event registrations', 'Cross-functional logistics', 'On-ground campaign activation'],
+    },
+  ],
+  tests: [
+    { name: 'Eyes', img: '/media/visor-eyes.webp' },
+    { name: 'Smile', img: '/media/visor-smile.webp' },
+    { name: 'Hello', img: '/media/visor-hello.webp' },
+    { name: 'Heart', img: '/media/visor-heart.webp' },
+  ],
+}
+
+export const experience = {
+  line: [
+    { tag: 'AURM', role: 'Customer Success Manager · Operations', note: 'Ran day-to-day operations with the founders; cut per-machine cost by ₹4L through vendor negotiation.', where: 'Bengaluru' },
+    { tag: 'TAASWIQ', role: 'Head of Creatives · Marketing Club, NMIMS', note: '15+ sponsorships incl. Vicco; 10+ campaigns, 30+ activations, 1,000+ registrations.', where: 'Bengaluru' },
+    { tag: 'META FRAT.', role: 'Social Media Lead · Masters’ Union', note: 'End-to-end social media management for the fraternity.', where: 'Gurugram' },
+    { tag: 'RIWAAYAT', role: 'Executive Member · Cultural Committee, NMIMS', note: 'Organised and promoted 5+ cultural events; ran cross-functional logistics.', where: 'Bengaluru' },
+    { tag: 'BATRA & BATRA', role: 'Accounting Intern · Chartered Accountants', note: 'Invoice management and ledger reconciliation; fewer discrepancies.', where: 'Nagpur' },
+    { tag: 'COMMUNITY', role: 'Volunteer · Community service initiative', note: 'Messaging and on-ground activation for outreach and awareness drives.', where: 'Nagpur' },
+  ],
+  end: 'End of the line — hire me',
+  card: {
+    eyebrow: 'Open seat',
+    title: 'You',
+    hold: 'Hold to connect',
+    body: 'Open to Founders’ Office, business operations, partnerships and brand roles. Fast on the ground, calm under pressure.',
+    badge: 'Available',
+    big: ['Chaos', 'in your calendar?', 'I bring', 'clockwork.'],
+    stat: '2026',
+  },
+}
+
+export const contact = {
+  title: 'Initialize a conversation',
+  intro: 'Tell me about the role, the team and what needs fixing first. Or skip the form and reach me at',
+  scopes: ['Founders’ Office', 'Business Operations', 'Partnerships & Sponsorships', 'Brand & Marketing', 'Events & Campaigns', 'Internship'],
+  footer: {
+    line: 'Business & operations — PGP Sports Management, Masters’ Union',
+    sitemap: ['Home', 'About', 'Work', 'Experience'],
+    based: ['Gurugram, India', 'Bengaluru, India'],
+  },
+}

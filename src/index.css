@@ -137,6 +137,37 @@ body {
   98% { clip-path: inset(40% 0 30% 0); transform: translate(1px, -1px); }
 }
 
+.display-white {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #f4f4f5;
+  letter-spacing: -0.01em;
+  filter: drop-shadow(0 0 14px rgba(244, 244, 245, 0.18));
+}
+
+@keyframes wave {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* film grain + scanlines over the whole stage */
+.scanlines-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
 .scanlines::after {
   content: '';
   position: fixed;
