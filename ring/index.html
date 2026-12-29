@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diya Vij, business and operations</title>
+<meta name="claude:search" content="One-page personal portfolio with a tilted 3D ring of photo-real scenes. Full-screen case studies stack as you scroll, followed by a sideways rail of project cards, a work record over a field of oil lamps, moving word bands and a giant name footer. Cinematic operations and marketing portfolio.">
+<style>
+/* a diya is an oil lamp: kumkum red = brand, lamp gold = accent, pale marigold = daylight */
+@font-face{font-family:"League Gothic";src:url(fonts/league.woff2) format("woff2");font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@property --hero{syntax:"<color>";inherits:true;initial-value:#a8380c}
+:root{--hot:#b3123a;--day:#ffeac4;--k:#140805;--x:clamp(20px,10.28vw,148px);--rim:conic-gradient(from 210deg,#b3123a,#ff8a1c,#ffd978,#ff9d3c,#e0305e,#b3123a)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;color-scheme:light;background:var(--day);color:var(--k);font:400 17px/1.45 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3,.lg{font-family:"League Gothic",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.93;letter-spacing:-.005em}
+a{color:inherit}img{display:block}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ffc62e;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:158px;padding:0 24px;border:2px solid transparent;border-radius:16px;background:linear-gradient(#fff,#fff) padding-box,var(--rim) border-box;color:var(--k);text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.btn:hover{color:#fff;background:linear-gradient(var(--hot),var(--hot)) padding-box,var(--rim) border-box}
+.tag{display:inline-block;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.24);color:#fff;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;height:100px;z-index:30;color:#fff;pointer-events:none}#top::before{content:"";position:absolute;inset:0 0 -80px;background:linear-gradient(#000 0,rgba(0,0,0,.62) 45%,transparent);z-index:-1}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgba(255,255,255,.22)}#top a{pointer-events:auto;text-decoration:none}
+.mark{position:absolute;left:32px;top:32px;height:48px;padding:0 12px;border:4px solid #fff;font-size:35px;line-height:42px!important;letter-spacing:.06em!important}
+#top nav{position:absolute;left:50%;top:32px;transform:translateX(-50%);display:flex;gap:44px}#top nav a{font-size:27px;line-height:44px;opacity:.72;transition:opacity .2s}#top nav a:hover,#top nav a[aria-current]{opacity:1}
+@media(max-width:760px){#top{height:84px}.mark{left:20px;top:20px;height:42px;font-size:28px;line-height:35px!important;border-width:3px}#top nav{left:auto;right:16px;top:20px;transform:none;gap:14px}#top nav a{font-size:21px}#top nav a:nth-child(1),#top nav a:nth-child(4){display:none}}
+#intro{position:fixed;inset:0;z-index:40;background:var(--hot);animation:bye .7s 1.5s forwards cubic-bezier(.7,0,.2,1);pointer-events:none}@keyframes bye{to{opacity:0;visibility:hidden}}
+.lines{position:absolute;inset:0;width:100%;height:100%}#intro use{animation:beat 1.5s ease-in-out both;transform-origin:720px 420px}@keyframes beat{0%{transform:scale(.55);opacity:0}45%{opacity:1}100%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+@media(max-width:760px){#ct{transform:translate(720px,406px) scale(.52) translate(-720px,-406px)}}
+</style>
+<div id="intro" aria-hidden="true"><svg class="lines" viewBox="0 0 1440 812" preserveAspectRatio="xMidYMid slice" style="--c:var(--hot)"><defs><g id="ct" fill="none" stroke-linejoin="round"></g></defs><use href="#ct"/></svg></div>
+<header id="top"><a class="mark lg" href="#home">Diya Vij</a><nav aria-label="Main"><a class="lg" href="#story">Story</a><a class="lg" href="#cases">Cases</a><a class="lg" href="#work">Work</a><a class="lg" href="#record">Record</a><a class="lg" href="#hello">Contact</a></nav></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero{position:relative;height:100svh;min-height:600px;background:var(--hero);transition:--hero 1s;color:#fff;--c:var(--hero);touch-action:pan-y;cursor:grab}.hero:active{cursor:grabbing}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:2;pointer-events:none;background:radial-gradient(85% 130% at 8% 100%,rgba(0,0,0,.94) 18%,rgba(0,0,0,.7) 45%,transparent 76%)}
+.hero.flat{background:var(--pic) center/cover}
+.cap{position:absolute;z-index:3;left:var(--x);bottom:44px;max-width:min(560px,calc(100vw - 40px))}.cap .row{display:flex;gap:14px;align-items:center}.cap .row b{font-size:32px}
+.cap h1{font-size:clamp(68px,8.4vw,121px);overflow:hidden;padding-top:.09em;margin:6px 0 10px}.cap h1 span{display:block}.cap h1.go span{animation:up .7s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(105%)}}
+.cap p{min-height:2.9em;max-width:26em}.cap .btn{margin-top:14px}
+.arr{position:absolute;z-index:3;right:clamp(14px,2.1vw,30px);top:45%;display:grid;gap:16px}.arr button{width:64px;height:64px;border-radius:50%;border:2px solid transparent;background:linear-gradient(#14100ecc,#14100ecc) padding-box,var(--rim) border-box;transition:background .2s}.arr button:hover{background:linear-gradient(var(--hot),var(--hot)) padding-box,var(--rim) border-box}
+.arr svg{margin:auto;display:block}
+.th{position:absolute;z-index:3;right:var(--x);bottom:54px;display:flex;gap:10px;align-items:center}.th button{position:relative;width:46px;height:46px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:#000;opacity:.72;transition:.25s}.th img{width:100%;height:100%;object-fit:cover}
+.th button[aria-pressed=true]{border-color:#fff;opacity:1;box-shadow:0 0 18px rgba(255,255,255,.5)}.th i{position:absolute;left:6px;right:6px;bottom:5px;height:3px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:0}
+#hold{border:0;background:none;color:#fff;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;opacity:1}
+@media(max-width:760px){.arr{top:auto;bottom:calc(44px + 25svh);display:none}.th{right:auto;left:var(--x);bottom:26px;gap:6px}.th button{width:42px;height:42px}.cap{bottom:88px}}
+</style>
+<main>
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured projects">
+<svg class="lines" viewBox="0 0 1440 812" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ct"/></svg>
+<div class="cap"><div class="row"><b class="lg">Now showing</b><span class="tag" id="tg">Business and operations</span></div><h1 id="tt"><span>Diya Vij</span></h1><p id="ds">I run the operations founders don’t have time to.</p><a class="btn" id="go" href="#story">Meet Diya</a></div>
+<div class="arr"><button id="nx" aria-label="Next project"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1l11 7L3 15z" fill="#fff"/></svg></button><button id="pv" aria-label="Previous project"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 1L2 8l11 7z" fill="#fff"/></svg></button></div>
+<div class="th" id="th"></div>
+</section>
+
+<style>
+.story{position:relative;z-index:2;min-height:112svh;padding:clamp(150px,30svh,300px) var(--x) 90px;pointer-events:none}.story>*{pointer-events:auto}
+.duo{display:inline-flex;border:2px solid var(--k);font-size:27px;line-height:1.25!important}.duo b{font-weight:400;padding:1px 9px}.duo b+b{background:var(--k);color:#fff}
+.story h2{font-size:clamp(66px,8.6vw,122px);max-width:5em;margin:26px 0 18px}.story>p{max-width:34em;font-size:18px}.story>p+p{margin-top:16px}.story .btn{margin:26px 12px 0 0}
+.spot{position:absolute;left:66.6%;bottom:calc(50svh - 60px);width:min(300px,30vw);color:#fff;background:rgba(10,7,5,.82);border-radius:10px;padding:16px 18px 18px}.spot h3{font-size:clamp(34px,3.4vw,50px)}.spot p{margin-top:6px;font-size:15px}
+@media(max-width:760px){.story{padding-bottom:104vw}.spot{left:var(--x);bottom:4vw;width:72vw}}
+</style>
+<section class="story" id="story"><div class="duo lg"><b>Business</b><b>Operations</b></div><h2>I make chaos run like clockwork</h2>
+<p>I work where operations, partnerships and brand meet: the part of a business that keeps everything else moving.</p><p>I’ve worked directly with founders on vendors and clients, and turned cold emails into signed sponsors. Now I’m studying Sports Management at Masters’ Union in Gurugram.</p>
+<a class="btn" href="#cases">See the cases</a><a class="btn" href="#hello">Get in touch</a>
+<div class="spot"><h3>Court first</h3><p>Girls’ singles winner in city badminton, now studying the business of sport.</p></div></section>
+
+<style>
+.cases{position:relative;z-index:3;background:var(--k);color:#fff}.ch{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;background:#000;box-shadow:0 -30px 60px rgba(0,0,0,.55)}
+.ph{position:absolute;inset:0}.ph img{width:100%;height:100%;object-fit:cover}.ch::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,4,2,.93),rgba(8,4,2,.62) 38%,transparent 72%),linear-gradient(transparent 62%,rgba(8,4,2,.6))}
+@supports (animation-timeline:view()){.ph{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 100%}@keyframes zoom{from{transform:scale(1.22)}to{transform:scale(1)}}}
+.tx{position:absolute;z-index:2;left:var(--x);bottom:clamp(36px,8svh,84px);width:min(620px,calc(100vw - 2*var(--x)))}.who{font-weight:600;font-size:17px}.ch h3{font-size:clamp(84px,min(13vw,24svh),190px);color:#ffc45a;margin:10px 0 2px;line-height:.86}.sub{font-size:clamp(28px,3vw,42px);line-height:1!important}.bd{margin-top:18px;max-width:33em;font-size:18px}
+.ch dl{display:flex;flex-wrap:wrap;gap:14px 40px;margin:24px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}.ch dt{font-size:14px;color:#e8d3bd}.ch dd{margin:2px 0 0;font-weight:600}
+@media(max-width:760px){.ch::after{background:linear-gradient(transparent 12%,rgba(8,4,2,.9) 62%)}.ph{bottom:34%}.ch h3{font-size:clamp(72px,22vw,130px)}.bd{font-size:16px;margin-top:12px}.ch dl{gap:10px 26px;margin-top:16px;padding-top:14px}.tx{bottom:28px}}
+@media(max-height:639px){.ch{position:relative}}
+</style>
+<section class="cases" id="cases" aria-label="Case studies"><article class="ch"><div class="ph"><img src="img/aurm.webp" alt="" style="object-position:62% 50%"></div><div class="tx"><p class="who">AURM, Bengaluru</p><h3>₹4 lakh</h3><p class="sub lg">cut from the cost of every machine</p><p class="bd">AURM is a private vault company. As Customer Success Manager I worked directly with the founders: onboarding clients, fixing problems as they happened and negotiating machine costs with vendors.</p><dl><div><dt>Role</dt><dd>Customer Success Manager</dd></div><div><dt>Worked with</dt><dd>Founders, vendors, clients</dd></div><div><dt>Skill</dt><dd>Vendor negotiation</dd></div></dl></div></article><article class="ch"><div class="ph"><img src="img/taaswiq.webp" alt="" style="object-position:50% 40%"></div><div class="tx"><p class="who">Taaswiq, NMIMS marketing club</p><h3>15+ sponsors</h3><p class="sub lg">signed from cold outreach, Vicco among them</p><p class="bd">As Head of Creatives I built the outreach framework, pitched brands directly and managed their activations after they signed.</p><dl><div><dt>Campaigns</dt><dd>10+</dd></div><div><dt>Activations</dt><dd>30+</dd></div><div><dt>Registrations</dt><dd>1,000+</dd></div></dl></div></article><article class="ch"><div class="ph"><img src="img/nivia.webp" alt="" style="object-position:60% 50%"></div><div class="tx"><p class="who">Nivia × Huddle, Masters’ Union</p><h3>Runner-up</h3><p class="sub lg">in the India football jersey launch challenge</p><p class="bd">Our team planned a launch campaign for the official Indian football jersey with Huddle, the turf-booking app, built around a free jersey giveaway.</p><dl><div><dt>Brand</dt><dd>Nivia</dd></div><div><dt>Partner</dt><dd>Huddle</dd></div><div><dt>Idea</dt><dd>Free jersey giveaway</dd></div></dl></div></article></section>
+
+<style>
+.work{position:relative;z-index:3;padding-top:120px}.hd{display:flex;justify-content:space-between;align-items:center;padding:0 var(--x);margin-bottom:24px}.hd h2{font-size:44px}.hd div{display:flex;gap:10px}.hd button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--k);background:none;transition:.2s}.hd button:hover{background:var(--k);color:#fff}
+.rail{display:grid;grid-template-rows:274px 274px;grid-auto-flow:column;grid-auto-columns:270px;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--x);padding:4px var(--x) 28px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.card{position:relative;border-radius:10px;border:2px solid transparent;background:linear-gradient(#000,#000) padding-box,var(--rim) border-box;overflow:hidden;color:#fff;scroll-snap-align:start;text-decoration:none;display:block}.card.big{grid-row:span 2;grid-column:span 2}@media(max-width:620px){.card.big{grid-column:span 1}.card.big h3{font-size:56px}.rail{scroll-padding-left:20px}}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,62% 40%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.05)}.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(0,0,0,.88) 78%)}
+.card .tag,.card div{position:absolute;z-index:1;left:15px}.card .tag{top:15px;background:rgba(20,10,5,.55)}.card div{right:15px;bottom:15px}.card h3{font-size:46px}.card.big h3{font-size:72px}.card b{position:absolute;z-index:1;right:15px;top:9px;font:400 34px/1 "League Gothic",Impact,sans-serif;color:#ffd27a;text-shadow:0 1px 12px #000}.card p{font-size:14.5px;line-height:1.3;margin-top:6px}
+</style>
+<section class="work" id="work"><div class="hd"><h2>Work worth my name</h2><div><button id="rl" aria-label="Scroll cards back"><svg width="14" height="14" viewBox="0 0 16 16" style="display:block;margin:auto"><path d="M13 1L2 8l11 7z" fill="currentColor"/></svg></button><button id="rr" aria-label="Scroll cards forward"><svg width="14" height="14" viewBox="0 0 16 16" style="display:block;margin:auto"><path d="M3 1l11 7L3 15z" fill="currentColor"/></svg></button></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Projects, scrolls sideways"></div></section>
+
+<style>
+.rec{position:relative;z-index:3;margin-top:110px;background:#0d0503;color:#fff;overflow:clip}.rec .bg{position:sticky;top:0;height:100svh;margin-bottom:-100svh}.rec .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}.rec .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,5,3,.86),rgba(13,5,3,.42))}
+.rec .in{position:relative;padding:150px var(--x) 120px}.rec h2{font-size:clamp(66px,8.6vw,122px);max-width:7em}.rec ul{list-style:none;padding:0;margin:48px 0 0}.rec li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 100px;gap:6px 32px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,214,150,.35)}.rec li h3{font-size:clamp(34px,3.8vw,54px);color:#ffc45a}.rec li p,.rec li span{color:#f3e2d0}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:28px;border-top:3px solid #ffc45a}.edu h3{font-size:32px;margin-bottom:10px}.edu p+p{margin-top:8px}@media(max-width:760px){.rec li{grid-template-columns:minmax(0,1fr)}.edu{grid-template-columns:minmax(0,1fr)}.rec .in{padding-top:110px}}
+</style>
+<section class="rec" id="record"><div class="bg"><img src="img/diya.webp" alt=""></div><div class="in"><h2>Small lamps, long record</h2><ul><li><h3>AURM</h3><div><b>Customer Success Manager, Operations</b><p>Day-to-day operations with the founders</p></div><span>Bengaluru</span></li><li><h3>Taaswiq</h3><div><b>Head of Creatives</b><p>Campaigns, sponsors and activations for the NMIMS marketing club</p></div><span>Bengaluru</span></li><li><h3>Meta Fraternity</h3><div><b>Social Media Lead</b><p>End-to-end social media at Masters’ Union</p></div><span>Gurugram</span></li><li><h3>Riwaayat</h3><div><b>Executive Member</b><p>5+ cultural events and their logistics at NMIMS</p></div><span>Bengaluru</span></li><li><h3>Batra &amp; Batra</h3><div><b>Accounting Intern</b><p>Invoices and ledger reconciliation for chartered accountants</p></div><span>Nagpur</span></li><li><h3>Community service</h3><div><b>Volunteer</b><p>Messaging and on-ground awareness drives</p></div><span>Nagpur</span></li></ul>
+<div class="edu"><div><h3>Studied</h3><p>PGP in Sports Management, Masters’ Union, since 2026</p><p>B.Com (Honours), SVKM’s NMIMS, 2022 to 2025</p></div><div><h3>Certified</h3><p>Bloomberg Market Concepts</p><p>Bloomberg ESG</p></div><div><h3>Also won</h3><p>City badminton, girls’ singles</p><p>Science Olympiad, rank 2 of 400+</p></div></div></div></section>
+
+<style>
+.band{position:relative;z-index:3;padding:130px 0 150px;overflow:hidden}.mq{display:flex;width:max-content;animation:mq 38s linear infinite}.mq+.mq{animation-direction:reverse;animation-duration:44s;margin-top:32px}.band:hover .mq{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{display:flex;align-items:center;gap:18px;margin-right:48px;font-size:clamp(76px,9vw,128px);line-height:.8!important;white-space:nowrap}.mq img{width:.74em;height:.74em;border-radius:.13em;object-fit:cover;object-position:62% 45%}
+</style>
+<section class="band" aria-label="Operations, sponsors, brand, sport, events, clients"><div class="mq" aria-hidden="true"></div><div class="mq" aria-hidden="true"></div></section>
+</main>
+
+<style>
+footer{position:relative;height:100svh;min-height:640px;background:var(--hot);color:#fff;overflow:hidden}
+.cols{position:absolute;z-index:3;right:var(--x);top:196px;display:flex;flex-wrap:wrap;gap:28px clamp(36px,7vw,110px)}.cols h3{font-size:28px;margin-bottom:8px}.cols a{display:block;padding:9px 0;text-decoration:none;font-weight:500}.cols p{padding:6px 0}.cols a{overflow-wrap:anywhere}.cols a:hover{text-decoration:underline;text-underline-offset:.2em}
+.word{position:absolute;z-index:3;left:2vw;right:2vw;bottom:26px;display:flex;justify-content:space-between;font-size:min(37vw,64svh);line-height:.74!important;pointer-events:none}
+@media(max-width:760px){.cols{left:var(--x);right:var(--x);top:176px}.word{bottom:30px;font-size:37vw}}
+</style>
+<footer id="hello"><div class="cols"><div><h3>Hiring? Say hello</h3><a href="mailto:diya.vij2027@mastersunion.org">diya.vij2027@mastersunion.org</a><a href="https://linkedin.com/in/diya-vij-670306246">LinkedIn</a></div><div><h3>Open to</h3><p>Founders’ Office</p><p>Business operations</p><p>Partnerships and brand</p></div></div>
+<div class="word lg" role="img" aria-label="Diya Vij"><span>D</span><span>i</span><span>y</span><span>a</span><span class="sp"></span><span>V</span><span>i</span><span>j</span></div></footer>
+
+<script type="module">
+import * as T from './js/three.module.min.js';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+
+// contour lines: a lamp flame, echoed outwards
+{const d='M735 215C748 318 842 372 842 476C842 552 788 604 720 604C652 604 598 552 598 476C598 414 640 386 660 330C676 366 690 372 702 372C716 330 716 270 735 215Z',n=11,gap=62;let h='';
+ for(let k=n;k>=0;k--){const o=Math.max(8,46-k*3.4),r=6+k*gap;h+=`<path d="${d}" style="stroke:color-mix(in srgb,#fff ${o}%,var(--c));fill:var(--c)" stroke-width="${r*2+9}"/><path d="${d}" style="stroke:var(--c);fill:var(--c)" stroke-width="${Math.max(0,r*2-9)}"/>`}
+ $('ct').innerHTML=h}
+
+const P=[
+ {k:'diya',t:'Diya Vij',g:'Business and operations',c:'#a8380c',d:'I run the operations founders don’t have time to.',b:'Meet Diya',u:'#story'},
+ {k:'aurm',t:'AURM',g:'Operations',c:'#34507c',d:'Customer success at a private vault company, working directly with its founders.',b:'Read the cases',u:'#cases'},
+ {k:'taaswiq',t:'Taaswiq',g:'Sponsorships',c:'#7a1f74',d:'15+ sponsors and 1,000+ registrations for the NMIMS marketing club.',b:'Read the cases',u:'#cases'},
+ {k:'badminton',t:'City champion',g:'Sport',c:'#0b6350',d:'Girls’ singles winner in city badminton, now studying Sports Management.',b:'Meet Diya',u:'#story'},
+ {k:'nivia',t:'Nivia × Huddle',g:'Campaign',c:'#17632f',d:'Runner-up in the India football jersey launch challenge.',b:'Read the cases',u:'#cases'}];
+const N=P.length,mod=(a,n)=>((a%n)+n)%n;
+let turn=0,cur=0,hold=calm,prog=0;
+
+$('th').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-label="Show ${p.t}" aria-pressed="${!i}"><img src="img/${p.k}-s.webp" alt=""><i></i></button>`).join('')+`<button id="hold" aria-label="Pause slideshow"></button>`;
+const icon=()=>{$('hold').innerHTML=hold?'<svg width="16" height="16"><path d="M3 1l11 7L3 15z" fill="#fff"/></svg>':'<svg width="16" height="16"><path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z" fill="#fff"/></svg>';$('hold').setAttribute('aria-label',hold?'Play slideshow':'Pause slideshow')};icon();
+function show(first){const i=mod(turn,N),p=P[i];if(i===cur&&!first)return;cur=i;prog=0;const h=$('tt');h.firstChild.textContent=p.t;h.classList.remove('go');void h.offsetWidth;h.classList.add('go');$('tg').textContent=p.g;$('ds').textContent=p.d;$('go').textContent=p.b;$('go').href=p.u;$('home').style.setProperty('--hero',p.c);$('home').style.setProperty('--pic',`url(img/${p.k}.webp)`);for(const b of $('th').querySelectorAll('[data-i]')){b.setAttribute('aria-pressed',+b.dataset.i===i);b.lastChild.style.transform=''}}
+const step=d=>{turn+=d;show()};
+$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);$('hold').onclick=()=>{hold=!hold;icon()};
+$('th').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;let d=mod(b.dataset.i-cur,N);if(d>N/2)d-=N;step(d)});
+addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||e.target.matches('input,.rail'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let drag=null,dx=0;const hero=$('home');
+hero.addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))drag=e.clientX});
+addEventListener('pointermove',e=>{if(drag!==null)dx=(e.clientX-drag)/innerWidth});
+for(const v of['pointerup','pointercancel'])addEventListener(v,()=>{if(drag===null)return;if(Math.abs(dx)>.07)step(dx<0?1:-1);drag=null;dx=0});
+
+// cards and word bands
+const L=[['rolevia','Role.via','Product','An AI interview-prep app, taken from concept to build.','https://rolevia.xyz',0,'Live'],['perfora','Perfora','Sales strategy','One-day challenge set by the oral-care brand.',0,0,'Top 10 of 80'],['dropship','Dropshipping','Venture','Cutlery, bags and Indian decor, sold with Meta ads.',0,0,'₹3–4 lakh sales'],['badminton','On court','Sport','City badminton winner, girls’ singles.',0,0,'Winner'],['one8','One8','Brand strategy','One-day challenge on growing the sportswear brand beyond cricket.',0,1,'Top 8 of 80'],['nakhra','Nakhra','Freelance','Social media and creative work for a skincare start-up, one of 15+ freelance projects.',0,1,'15+ projects']];
+$('rail').innerHTML=L.map(([k,t,g,d,u,b,n])=>`<${u?`a href="${u}"`:'article'} class="card${b?' big':''}"><img src="img/${k}${b?'':'-s'}.webp" alt="" loading="lazy"><span class="tag">${g}</span><b>${n}</b><div><h3>${t}</h3><p>${d}</p></div></${u?'a':'article'}>`).join('');
+$('rr').onclick=()=>$('rail').scrollBy({left:584,behavior:calm?'auto':'smooth'});$('rl').onclick=()=>$('rail').scrollBy({left:-584,behavior:calm?'auto':'smooth'});
+const W=[[['Operations','aurm'],['Sponsors','taaswiq'],['Brand','nakhra']],[['Sport','nivia'],['Ventures','dropship'],['Clients','rolevia']]];
+document.querySelectorAll('.mq').forEach((m,i)=>{const s=W[i].map(([w,k])=>`<span class="lg">${w}<img src="img/${k}-s.webp" alt=""></span>`).join('');m.innerHTML=s.repeat(6)});
+
+const nav=[...document.querySelectorAll('#top nav a')],io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of nav)a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-45% 0px -50%'});
+for(const i of['home','story','cases','work','record','hello'])io.observe($(i));
+
+// the ring
+let R;try{R=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true})}catch{$('gl').remove();hero.classList.add('flat')}
+if(R){
+ const S=new T.Scene(),C=new T.PerspectiveCamera(42,1,.1,60),G=new T.Group(),A=Math.PI*2/N,rad=2.75,span=A*.86,hh=2.3;S.add(G);
+ const ld=new T.TextureLoader(),M=P.map((p,i)=>{const tx=ld.load(`img/${p.k}.webp`);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=R.capabilities.getMaxAnisotropy();
+  const g=new T.CylinderGeometry(rad,rad,hh,48,1,true,-span/2,span),f=new T.MeshBasicMaterial({map:tx,transparent:true}),b=new T.MeshBasicMaterial({map:tx,transparent:true,side:T.BackSide,color:0x8a8a8a}),o=new T.Group();
+  o.add(new T.Mesh(g,b),new T.Mesh(g,f));o.children[0].renderOrder=0;o.children[1].renderOrder=1;o.rotation.y=i*A;G.add(o);return{f,b}});
+ let ang=0,W0,H0,small;const fit=()=>{W0=innerWidth;H0=innerHeight;small=W0<760;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W0,H0,false);C.aspect=W0/H0;C.fov=small?58:42;C.updateProjectionMatrix()};addEventListener('resize',fit);fit();
+ const mix=T.MathUtils.lerp,cl=T.MathUtils.clamp,sm=x=>x*x*(3-2*x);let last=performance.now(),t0=last;
+ function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const y=scrollY,p=sm(cl(y/H0,0,1)),foot=$('hello').getBoundingClientRect(),q=cl(1-foot.top/H0,0,1),story=$('story').getBoundingClientRect();
+  if(!hold&&y<H0*.4&&drag===null&&now-t0>2000){prog+=dt/6;const b=$('th').children[cur];b.lastChild.style.transform=`scaleX(${Math.min(1,prog)})`;if(prog>=1)step(1)}
+  const near=3+N*Math.round((turn-3)/N),goal=-mix(turn,near,p)*A+dx*1.6+(q>0?now*.00012:0);
+  ang+=(goal-ang)*(calm?1:1-Math.exp(-dt*4.2));const inn=calm?1:1-Math.pow(1-cl((now-t0-1200)/1500,0,1),4);
+  const on=q>0||story.bottom>-H0*.4;$('gl').style.visibility=on?'visible':'hidden';
+  if(on){const fv=q>0?(small?88:74):small?58:42;if(fv!==C.fov){C.fov=fv;C.updateProjectionMatrix()}
+   if(q>0){G.position.set(0,mix(-4.4,-1.95,sm(q)),0);G.rotation.set(.05,ang,0);C.position.set(0,.1,.6);C.lookAt(0,-.1,-3)}
+   else{const sp=$('story').lastElementChild.getBoundingClientRect(),px=2*Math.tan(C.fov*Math.PI/360)*(small?4.25:3.6)/H0,ty=-(sp.top-(small?W0*.3:20)-H0/2)*px;G.position.set(mix(small?.05:-.12,small?.15:2.75,p),mix(small?.45:.1,ty,p),mix(0,-.3,p));G.rotation.set(0,ang+(1-inn)*2.6,0);C.position.set(0,.15,small?6.7:5.85);C.lookAt(0,0,0)}
+   // tilt the whole ring, then spin about its own axis
+   const tilt=new T.Quaternion().setFromEuler(new T.Euler(q>0?0:.17,0,q>0?0:mix(.13,-.1,p))),spin=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),G.rotation.y+(q>0?0:mix(small?0:-.06,small?0:-.42,p)));G.quaternion.copy(tilt).multiply(spin);
+   M.forEach((m,i)=>{const front=i===(p>.5?3:cur),o=q>0?.85:front?1:mix(1,.0,p);m.f.opacity=o*inn;m.b.opacity=(q>0?.85:mix(.9,0,p))*inn;m.b.color.setScalar(q>0?.8:.42);m.f.visible=m.f.opacity>.01;m.b.visible=m.b.opacity>.01});
+   R.render(S,C)}
+  requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+}
+show(true);
+</script></body></html>
